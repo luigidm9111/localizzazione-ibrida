@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="dimensione_testo_grande">16sp</dimen>
+    <dimen name="dimensione_testo_gigante">32sp</dimen>
+</resources>

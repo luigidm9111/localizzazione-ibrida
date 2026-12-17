@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Localizzazione Ibrida</string>
+    <string name="titolo_outdoor">Outdoor</string>
+    <string name="titolo_indoor">Indoor</string>
+    <string name="titolo_lettore">Lettore RFID</string>
+    <string name="impostazioni">Impostazioni</string>
+    <string name="outdoor">Outdoor</string>
+    <string name="indoor">Indoor </string>
+    <string name="frequenza">Puoi scegliere la frequenza di invio dei parametri (secondi)</string>
+    <string name="connetti">Connetti</string>
+    <string name="disconnetti">Disconnetti</string>
+    <string name="login">Login</string>
+    <string name="logout">Logout</string>
+    <string name="hint_username">inserire l\'username</string>
+    <string name="universita">UNIVERSITA</string>
+    <string name="posizione">POSIZIONE</string>
+    <string name="tag_letto">Tag RFID letto</string>
+
+    <string name="host">Host del server di tracciamento</string>
+    <string name="porta">Porta</string>
+    <string name="mappa_satellite">Mappa satellitare (Esri World Imagery)</string>
+    <string name="scegli_lettore">Scegli lettore RFID Bluetooth\u2026</string>
+    <string name="nessun_lettore">Lettore RFID: nessuno selezionato</string>
+    <string name="lettore_scelto">Lettore RFID: %1$s</string>
+    <string name="salva">Salva</string>
+    <string name="host_porta_non_validi">Host o porta non validi</string>
+
+    <string name="cerca">Cerca dispositivi</string>
+    <string name="scegli_dispositivo">Scegli il lettore RFID (SPP)</string>
+    <string name="ricerca_in_corso">Ricerca in corso\u2026</string>
+    <string name="nessun_dispositivo">Nessun dispositivo trovato</string>
+    <string name="bluetooth_assente">Bluetooth non disponibile su questo dispositivo</string>
+    <string name="bluetooth_spento">Bluetooth disattivato: attivalo dalle impostazioni di sistema</string>
+    <string name="permessi_bluetooth_negati">Permessi Bluetooth non concessi</string>
+    <string name="abbinato">abbinato</string>
+    <string name="non_abbinato">non abbinato</string>
+    <string name="pairing_in_corso">Abbinamento in corso\u2026</string>
+    <string name="pairing_fallito">Abbinamento non riuscito</string>
+    <string name="lettore_connesso">Lettore RFID connesso</string>
+    <string name="lettore_disconnesso">Lettore RFID disconnesso</string>
+    <string name="lettore_errore">Connessione al lettore non riuscita</string>
+</resources>
