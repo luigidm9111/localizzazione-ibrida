@@ -37,7 +37,7 @@ Il GPS perde precisione dentro gli edifici, e le tecnologie indoor non coprono l
 4. *Logout* / *Disconnetti*.
 
 ### Stack
-Java 17 · Android SDK 36 (minSdk 21) · osmdroid 6.1.20 (tile Esri World Imagery) · Bluetooth classico RFCOMM/SPP · Gradle (AGP 9) · JUnit 4 + Robolectric (test del parser RFID e generazione degli screenshot).
+Java 17 · Android SDK 36 (minSdk 21) · osmdroid 6.1.20 · Bluetooth classico RFCOMM/SPP · Gradle (AGP 9) · JUnit 4 + Robolectric (test del parser RFID e generazione degli screenshot).
 
 ### Screenshot: figure della tesi (sinistra) e app (destra)
 Per ogni schermata, a sinistra la figura della tesi, a destra la schermata dell'app.
@@ -52,7 +52,6 @@ Per ogni schermata, a sinistra la figura della tesi, a destra la schermata dell'
 ![Indoor: tesi e app](docs/confronto/indoor.png)
 
 Singoli screenshot dell'app: [`docs/screenshots/`](docs/screenshots). Altre figure della tesi: [`docs/figure-tesi/`](docs/figure-tesi).
-Mappa: © Esri, Maxar, Earthstar Geographics.
 
 ### Build ed esecuzione
 ```bash
@@ -63,7 +62,39 @@ echo "sdk.dir=$HOME/Android/Sdk" > local.properties   # percorso del tuo Android
 Al primo avvio: *Impostazioni* (menu ⋮) → host/porta del server (default `server.example.org:20000`, da sostituire con il proprio) e scelta del lettore RFID Bluetooth (scansione, abbinamento e connessione dall'app; da Android 12 servono i permessi runtime `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT`).
 
 ### Licenza
-MIT per il codice originale – vedi [LICENSE](LICENSE). Contenuti di terzi (osmdroid, mappe Esri, ecc.) sotto le rispettive licenze: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). I tile Esri non sono inclusi nel repo.
+MIT per il codice originale – vedi [LICENSE](LICENSE). Componenti di terzi (es. osmdroid): [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+### Autore e contributo
+Luigi ha sviluppato **l'intero codice** del progetto, oltre allo **studio teorico** alla base della tesi, e si è occupato della **gestione completa dell'infrastruttura cloud** con la relativa **pipeline di deploy** (allora su **Heroku**, con repository e pipeline su **Bitbucket**). *(Informazioni fornite dall'autore.)*
+
+### Update 2026 – proposta di evoluzione
+> **Roadmap / proposta**: nulla di quanto segue è implementato in questo repository. È un'idea di come reimpostare oggi il progetto.
+
+- **Indoor positioning moderno** – al posto del lettore RFID dedicato: beacon BLE (iBeacon, Eddystone) con *RSSI fingerprinting*; **Wi‑Fi RTT** (IEEE 802.11mc, Fine Timing Measurement, API `WifiRttManager` su Android; successore IEEE 802.11az); **UWB** (IEEE 802.15.4z, FiRa) dove serve precisione al decimetro; **Bluetooth 6.0 Channel Sounding** per la misura di distanza via BLE sui dispositivi che lo supporteranno.
+- **Sensor fusion** – filtro di **Kalman** (o EKF) che combina GPS, ranging radio e sensori inerziali (IMU/PDR) per una traiettoria continua nel passaggio outdoor→indoor.
+- **Mappe** – vettoriali **OpenStreetMap** con **Simple Indoor Tagging** (`indoor=room`, `level=*`) per stanze, corridoi e piani, al posto delle sole foto delle sale.
+- **Privacy by design (GDPR)** – calcolo della posizione **on-device**, minimizzazione dei dati (si invia solo la zona/stanza, non le coordinate grezze), pseudonimizzazione, retention limitata, consenso esplicito.
+- **Backend** – **MQTT 5.0** (OASIS) con TLS e/o **WebSocket** al posto del protocollo testuale su TCP; database time-series.
+- **Digital twin** dell'edificio alimentato dai flussi di posizione.
+- **AI/ML** – *anomaly detection* on-device (percorsi o soste anomale) e un **agente AI** che risponde a domande in linguaggio naturale come *«dove si trova l'asset X?»* interrogando il digital twin.
+
+**Architettura proposta**
+```mermaid
+flowchart LR
+  subgraph Edge["Dispositivo (edge, privacy by design)"]
+    S["Sensori: GPS, BLE RSSI, Wi-Fi RTT, UWB, IMU"] --> K["Fusione con filtro di Kalman"]
+    K --> M["ML on-device: anomaly detection"]
+    K --> P["Posizione locale + minimizzazione/pseudonimizzazione"]
+  end
+  B["Beacon BLE / ancore UWB / AP Wi-Fi RTT"] --> S
+  P -- "MQTT 5 (TLS) / WebSocket" --> BR["Broker + backend"]
+  BR --> TS[("Time-series DB")]
+  BR --> DT["Digital twin dell'edificio"]
+  MAP["OSM + Simple Indoor Tagging"] --> DT
+  TS --> AG["Agente AI: 'dove si trova l'asset X?'"]
+  DT --> AG
+  AG --> U["Utente / dashboard"]
+```
 
 ---
 
@@ -84,10 +115,10 @@ See the diagram above. **Outdoor**: satellite map, position cursor, UNIVERSITA/P
 Menu → Connect → Login → choose send frequency → Outdoor or Indoor → periodic position messages → Logout.
 
 ### Stack
-Java 17 · Android SDK 36 (minSdk 21) · osmdroid 6.1.20 (Esri World Imagery tiles) · classic Bluetooth RFCOMM/SPP · Gradle (AGP 9) · JUnit 4 + Robolectric (RFID parser tests and screenshot generation).
+Java 17 · Android SDK 36 (minSdk 21) · osmdroid 6.1.20 · classic Bluetooth RFCOMM/SPP · Gradle (AGP 9) · JUnit 4 + Robolectric (RFID parser tests and screenshot generation).
 
 ### Screenshots: thesis figures (left) and app (right)
-See the three side-by-side images above (menu, outdoor satellite map, indoor tag 5). Map © Esri, Maxar, Earthstar Geographics.
+See the three side-by-side images above (menu, outdoor satellite map, indoor tag 5).
 
 ### Build & run
 ```bash
@@ -98,4 +129,36 @@ echo "sdk.dir=$HOME/Android/Sdk" > local.properties
 In *Settings* set the tracking server host/port (default `server.example.org:20000`, replace with yours) and pick the Bluetooth RFID reader (scan, pair, connect from within the app; Android 12+ needs the runtime permissions `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT`).
 
 ### License
-MIT for original code – see [LICENSE](LICENSE). Third-party content (osmdroid, Esri maps, etc.) under its own license: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Esri tiles are not included in the repo.
+MIT for original code – see [LICENSE](LICENSE). Third-party components (e.g. osmdroid): [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+### Author and contribution
+Luigi developed **the entire codebase** of the project, in addition to the **theoretical study** behind the thesis, and handled the **complete management of the cloud infrastructure** with its **deploy pipeline** (at the time on **Heroku**, with the repository and pipeline on **Bitbucket**). *(Information provided by the author.)*
+
+### Update 2026 – evolution proposal
+> **Roadmap / proposal**: none of the following is implemented in this repository. It is an outline of how the project could be rebuilt today.
+
+- **Modern indoor positioning** – instead of the dedicated RFID reader: BLE beacons (iBeacon, Eddystone) with *RSSI fingerprinting*; **Wi‑Fi RTT** (IEEE 802.11mc, Fine Timing Measurement, Android `WifiRttManager`; successor IEEE 802.11az); **UWB** (IEEE 802.15.4z, FiRa) where decimetre accuracy is needed; **Bluetooth 6.0 Channel Sounding** for BLE distance measurement on supporting devices.
+- **Sensor fusion** – **Kalman** filter (or EKF) combining GPS, radio ranging and inertial sensors (IMU/PDR) for a continuous outdoor→indoor trajectory.
+- **Maps** – **OpenStreetMap** vector data with **Simple Indoor Tagging** (`indoor=room`, `level=*`) for rooms, corridors and floors, instead of room photos only.
+- **Privacy by design (GDPR)** – **on-device** position computation, data minimisation (send only zone/room, not raw coordinates), pseudonymisation, limited retention, explicit consent.
+- **Backend** – **MQTT 5.0** (OASIS) over TLS and/or **WebSocket** instead of the plain-text TCP protocol; time-series database.
+- Building **digital twin** fed by the position streams.
+- **AI/ML** – on-device *anomaly detection* (unusual paths or dwell times) and an **AI agent** answering natural-language questions such as *"where is asset X?"* by querying the digital twin.
+
+**Proposed architecture**
+```mermaid
+flowchart LR
+  subgraph Edge["Device (edge, privacy by design)"]
+    S["Sensori: GPS, BLE RSSI, Wi-Fi RTT, UWB, IMU"] --> K["Kalman-filter fusion"]
+    K --> M["ML on-device: anomaly detection"]
+    K --> P["Local position + data minimisation/pseudonymisation"]
+  end
+  B["BLE beacons / UWB anchors / Wi-Fi RTT APs"] --> S
+  P -- "MQTT 5 (TLS) / WebSocket" --> BR["Broker + backend"]
+  BR --> TS[("Time-series DB")]
+  BR --> DT["Building digital twin"]
+  MAP["OSM + Simple Indoor Tagging"] --> DT
+  TS --> AG["Agente AI: 'where is asset X?'"]
+  DT --> AG
+  AG --> U["User / dashboard"]
+```
