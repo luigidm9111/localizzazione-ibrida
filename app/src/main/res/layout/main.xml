@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_header" />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <CheckBox
+            android:id="@+id/universita"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:checked="true"
+            android:text="@string/universita"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/dimensione_testo_grande" />
+
+        <CheckBox
+            android:id="@+id/Casa"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBaseline="@+id/universita"
+            android:layout_alignBottom="@+id/universita"
+            android:layout_toRightOf="@+id/universita"
+            android:text="@string/posizione"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/dimensione_testo_grande" />
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/mapview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/textView3"
+            android:layout_alignParentLeft="true"
+            android:layout_below="@+id/universita"
+            android:clickable="true" />
+
+        <TextView
+            android:id="@+id/textView1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:background="@color/info_bg"
+            android:gravity="center"
+            android:text="TextView1"
+            android:textColor="@color/colore_testo_main"
+            android:textSize="@dimen/dimensione_testo_grande" />
+
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/textView1"
+            android:background="@color/info_bg"
+            android:gravity="center"
+            android:text="TextView2"
+            android:textColor="@color/colore_testo_main"
+            android:textSize="@dimen/dimensione_testo_grande" />
+
+        <TextView
+            android:id="@+id/textView3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/textView2"
+            android:background="@color/info_bg"
+            android:gravity="center"
+            android:text="TextView3"
+            android:textColor="@color/colore_testo_main"
+            android:textSize="@dimen/dimensione_testo_grande" />
+    </RelativeLayout>
+</LinearLayout>
